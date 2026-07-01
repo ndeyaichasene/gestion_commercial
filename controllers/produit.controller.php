@@ -30,3 +30,14 @@ function saveProduct(): void {
     ];
     ajouterProduit($newProduct, $products);
 }
+
+function archiverProduit(): void {
+    global $products, $productsArchived;
+    $value = saisie("Veuillez renseigner le libelle: ");
+    $index = getProductByLibelle($products, $value);
+    if ($index !== -1) {
+        $productsArchived[] = supprimerProduit($index, $products);
+    } else {
+        echo "Produit non trouve\n";
+    }
+}

@@ -21,3 +21,7 @@ function genererReference(array $products): string {
     }
     return $ref . $taille;
 }
+
+function supprimerProduit(int $index, array &$products): array {
+    return array_splice($products, $index, 1)[0];
+}
