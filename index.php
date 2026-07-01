@@ -12,3 +12,40 @@ require_once 'models/client.model.php';
 require_once 'services/client.service.php';
 require_once 'views/client.view.php';
 require_once 'controllers/client.controller.php';
+
+do {
+    echo "\n--- MENU GESTION COMMERCIALE ---\n";
+    echo "1. Enregistrer un produit\n";
+    echo "2. Archiver un produit\n";
+    echo "3. Lister les produits non archives\n";
+    echo "4. Lister les produits archives\n";
+    echo "5. Enregistrer un client\n";
+    echo "6. Lister les clients\n";
+    echo "7. Quitter\n";
+    $choix = saisie("Choisissez une option (1-7): ");
+    switch ($choix) {
+        case "1":
+            saveProduct();
+            break;
+        case "2":
+            archiverProduit();
+            break;
+        case "3":
+            listerProduits($products);
+            break;
+        case "4":
+            listerProduits($productsArchived);
+            break;
+        case "5":
+            saveClient();
+            break;
+        case "6":
+            listerClients($clients);
+            break;
+        case "7":
+            echo "Au revoir!\n";
+            break;
+        default:
+            echo "Choix invalide.\n";
+    }
+} while ($choix !== "7");
