@@ -21,8 +21,9 @@ do {
     echo "4. Lister les produits archives\n";
     echo "5. Enregistrer un client\n";
     echo "6. Lister les clients\n";
-    echo "7. Quitter\n";
-    $choix = saisie("Choisissez une option (1-7): ");
+    echo "7. Lister les clients sans commande\n";
+    echo "8. Quitter\n";
+    $choix = saisie("Choisissez une option (1-8): ");
     switch ($choix) {
         case "1":
             saveProduct();
@@ -43,9 +44,12 @@ do {
             listerClients($clients);
             break;
         case "7":
+            afficherClientsSansCommandes();
+            break;
+        case "8":
             echo "Au revoir!\n";
             break;
         default:
             echo "Choix invalide.\n";
     }
-} while ($choix !== "7");
+} while ($choix !== "8");

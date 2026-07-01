@@ -22,3 +22,10 @@ function saveClient(): void {
     ];
     ajouterClient($newClient, $clients);
 }
+
+function afficherClientsSansCommandes(): void {
+    global $clients, $commandes;
+    $clientsData = recupererClients($clients);
+    $clientsSansCommandes = recupererClientsSansCommandes($clientsData, $commandes);
+    listerClientsSansCommandes($clientsSansCommandes);
+}
